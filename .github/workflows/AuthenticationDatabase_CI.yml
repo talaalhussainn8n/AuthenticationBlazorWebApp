@@ -16,10 +16,10 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
       - name: Restore dependencies
-        run: dotnet restore ./AuthenticationDatabase.sln
+        run: dotnet restore ./AuthenticationDatabase/AuthenticationDatabase.csproj
       - name: Build
-        run: dotnet build ./AuthenticationDatabase.sln --no-restore --configuration Release
+        run: dotnet build ./AuthenticationDatabase/AuthenticationDatabase.csproj --no-restore --configuration Release
       - name: Test
-        run: dotnet test ./AuthenticationDatabase.sln --no-build --verbosity normal --configuration Release  
+        run: dotnet test ./AuthenticationDatabase/AuthenticationDatabase.csproj --no-build --verbosity normal --configuration Release  
