@@ -1,10 +1,19 @@
+using AutenticationUI;
 using AutenticationUI.Components;
+using AuthenticationDatabase;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+//Add DbContext
+builder.Services.AddDbContext<AuthenticationDb>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString(LocalConfigNames.AuthenticationDbConnection));
+});
 
 var app = builder.Build();
 

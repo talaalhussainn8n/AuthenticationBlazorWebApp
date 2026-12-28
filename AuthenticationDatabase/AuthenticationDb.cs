@@ -15,4 +15,5 @@ public class AuthenticationDb : DbContext
     {
         base.OnModelCreating(modelBuilder);
     }
+
 }
