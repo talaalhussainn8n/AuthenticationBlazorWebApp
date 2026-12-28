@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="AutenticationUI/AutenticationUI.csproj" />
+  <Project Path="AuthenticationDatabase/AuthenticationDatabase.csproj" Id="fdbdd6f0-d1ff-4910-b8a2-e408f9724b45" />
 </Solution>
