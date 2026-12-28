@@ -1,4 +1,4 @@
-name: "AuthenticationBlazorWebApp_CI"
+name: "AuthenticationUI_CI"
 
 on:
   push:
@@ -18,9 +18,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Restore dependencies
-        run: dotnet restore ./AuthenticationBlazorWebApp_UI.sln
+        run: dotnet restore ./AuthenticationUI.sln
       - name: Build
-        run: dotnet build ./AuthenticationBlazorWebApp_UI.sln --no-restore --configuration Release
+        run: dotnet build ./AuthenticationUI.sln --no-restore --configuration Release
       - name: Test
-        run: dotnet test ./AuthenticationBlazorWebApp_UI.sln --no-build --verbosity normal --configuration Release  
+        run: dotnet test ./AuthenticationUI.sln --no-build --verbosity normal --configuration Release  
   
