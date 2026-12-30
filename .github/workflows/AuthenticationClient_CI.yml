@@ -1,0 +1,16 @@
+name: "AuthenticationClient_CI"
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/Template/dotnet-ci.yml
+    with:
+      project-path: ./AuthenticationUI/AuthenticationUI.Client/AuthenticationUI.Client.csproj
