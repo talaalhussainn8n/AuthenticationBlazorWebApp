@@ -5,29 +5,12 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: read
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v3
-        with:
-          dotnet-version: '10.0.x'
-      - name: Configure GitHub Packages authentication
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cp NuGet.Config "$RUNNER_TEMP/NuGet.Config"
-          dotnet nuget update source github --username "$GITHUB_ACTOR" --password "$NUGET_AUTH_TOKEN" --store-password-in-clear-text --configfile "$RUNNER_TEMP/NuGet.Config"
-          echo "NUGET_CONFIG_PATH=$RUNNER_TEMP/NuGet.Config" >> "$GITHUB_ENV"
-      - name: Restore dependencies
-        run: dotnet restore ./AuthenticationDatabase/AuthenticationDatabase.csproj --configfile "$NUGET_CONFIG_PATH"
-      - name: Build
-        run: dotnet build ./AuthenticationDatabase/AuthenticationDatabase.csproj --no-restore --configuration Release
-      - name: Test
-        run: dotnet test ./AuthenticationDatabase/AuthenticationDatabase.csproj --no-build --verbosity normal --configuration Release  
+    uses: ./.github/workflows/dotnet-ci.yml
+    with:
+      project-path: ./AuthenticationDatabase/AuthenticationDatabase.csproj
