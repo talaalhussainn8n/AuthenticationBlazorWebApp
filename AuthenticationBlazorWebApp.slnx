@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="AutenticationUI/AutenticationUI.csproj" />
   <Project Path="AuthenticationDatabase/AuthenticationDatabase.csproj" Id="fdbdd6f0-d1ff-4910-b8a2-e408f9724b45" />
+  <Project Path="AuthenticationUI/AuthenticationUI.Client/AuthenticationUI.Client.csproj" Id="fba744bb-e9f7-4fcb-8f77-1f2f8c09ecad" />
+  <Project Path="AuthenticationUI/AuthenticationUI/AuthenticationUI.csproj" Id="c0187e52-20c4-4e8f-9737-dded664a03da" />
 </Solution>

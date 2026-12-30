@@ -1,24 +1,20 @@
-using AutenticationUI;
-using AutenticationUI.Components;
-using AuthenticationDatabase;
-using Microsoft.EntityFrameworkCore;
+using AuthenticationUI.Client.Pages;
+using AuthenticationUI.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
-
-//Add DbContext
-builder.Services.AddDbContext<AuthenticationDb>(options =>
-{
-    options.UseSqlServer(builder.Configuration.GetConnectionString(LocalConfigNames.AuthenticationDbConnection));
-});
+    .AddInteractiveWebAssemblyComponents();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseWebAssemblyDebugging();
+}
+else
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -31,6 +27,7 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    .AddInteractiveWebAssemblyRenderMode()
+    .AddAdditionalAssemblies(typeof(AuthenticationUI.Client._Imports).Assembly);
 
 app.Run();
