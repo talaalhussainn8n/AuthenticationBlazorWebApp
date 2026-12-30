@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   build:
-    uses: ./.github/workflows/Template/dotnet-ci.yml
+    uses: ./.github/workflows/dotnet-ci.yml
     with:
       project-path: ./AuthenticationUI/AuthenticationUI.csproj
