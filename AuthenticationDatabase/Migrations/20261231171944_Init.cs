@@ -6,7 +6,7 @@ using System.CodeDom.Compiler;
 namespace AuthenticationDatabase.Migrations
 {
     /// <inheritdoc />
-    [GeneratedCode("dotnet ef migrations add Init", "10.0.16")]
+    [GeneratedCode("dotnet ef migrations", "10.0.16")]
     public partial class Init : Migration
     {
         /// <inheritdoc />

@@ -8,6 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="NSwag.AspNetCore" Version="14.8.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <ProjectReference Include="..\..\AuthenticationDatabase\AuthenticationDatabase.csproj" />
     <ProjectReference Include="..\AuthenticationUI.Client\AuthenticationUI.Client.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.16" />

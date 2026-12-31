@@ -1,4 +1,5 @@
-﻿using AuthenticationDatabase.Models;
+﻿using AuthenticationDatabase.Base;
+using AuthenticationDatabase.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace AuthenticationDatabase;
@@ -14,15 +15,47 @@ public class AuthenticationDb : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<RegisterLogin>()
-            .HasIndex(u => new { u.Id, u.Benutzername })
-            .IsUnique();
-
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<RegisterLogin>().HasIndex(u => u.Id);
+        modelBuilder.Entity<RegisterLogin>().HasIndex(u => u.Benutzername).IsUnique();
+        modelBuilder.Entity<RegisterLogin>()
+            .Property(u => u.Concurrency)
+            .IsConcurrencyToken();
     }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
-        base.OnConfiguring(optionsBuilder);
+        UpdateAuditFields();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        UpdateAuditFields();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    private void UpdateAuditFields()
+    {
+        var now = DateTime.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries<ModelBase>())
+        {
+            if (entry.State != EntityState.Added && entry.State != EntityState.Modified)
+            {
+                continue;
+            }
+
+            if (entry.State == EntityState.Added || entry.Entity.CreatedAt == DateTime.MinValue)
+            {
+                entry.Entity.CreatedAt = now;
+            }
+
+            entry.Entity.ModifiedAt = now;
+            entry.Entity.Concurrency = Guid.NewGuid().ToByteArray();
+        }
     }
 }
