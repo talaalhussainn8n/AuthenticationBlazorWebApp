@@ -5,10 +5,10 @@ namespace AuthenticationUI.Tools;
 /// <summary>
 ///     Hasht Passwörter sicher und überprüft eingegebene Passwörter anhand des gespeicherten Hashs.
 /// </summary>
-public sealed class PasswordHasherTool
+public static class PasswordHasherTool
 {
-    private readonly PasswordHasher<object> _passwordHasher = new();
-    private readonly object _hashingContext = new();
+    private static readonly PasswordHasher<object> _passwordHasher = new();
+    private static readonly object _hashingContext = new();
 
     /// <summary>
     ///     Erstellt einen sicheren Hash für ein Passwort.
@@ -16,7 +16,7 @@ public sealed class PasswordHasherTool
     /// <param name="password">Das Passwort im Klartext.</param>
     /// <returns>Der Hash, der anstelle des Klartextpassworts gespeichert werden soll.</returns>
     /// <exception cref="ArgumentNullException">Wird ausgelöst, wenn <paramref name="password"/> null ist.</exception>
-    public string HashPassword(string password)
+    public static string HashPassword(string password)
     {
         ArgumentNullException.ThrowIfNull(password);
         return _passwordHasher.HashPassword(_hashingContext, password);
@@ -35,7 +35,7 @@ public sealed class PasswordHasherTool
     /// <exception cref="ArgumentNullException">
     /// Wird ausgelöst, wenn <paramref name="passwordHash"/> oder <paramref name="password"/> null ist.
     /// </exception>
-    public PasswordVerificationResult VerifyPassword(string passwordHash, string password)
+    public static PasswordVerificationResult VerifyPassword(string passwordHash, string password)
     {
         ArgumentNullException.ThrowIfNull(passwordHash);
         ArgumentNullException.ThrowIfNull(password);

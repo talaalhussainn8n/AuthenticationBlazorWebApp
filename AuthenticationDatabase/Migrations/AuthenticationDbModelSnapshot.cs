@@ -34,6 +34,7 @@ namespace AuthenticationDatabase.Migrations
                         .HasColumnType("character varying(255)");
 
                     b.Property<byte[]>("Concurrency")
+                        .IsConcurrencyToken()
                         .HasColumnType("bytea");
 
                     b.Property<DateTime>("CreatedAt")
@@ -49,8 +50,10 @@ namespace AuthenticationDatabase.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Id", "Benutzername")
+                    b.HasIndex("Benutzername")
                         .IsUnique();
+
+                    b.HasIndex("Id");
 
                     b.ToTable("RegisterLogin");
                 });
