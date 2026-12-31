@@ -1,6 +1,6 @@
 ﻿using AuthenticationData;
 
-namespace AuthenticationDatabase;
+namespace AuthenticationDatabase.Models;
 
 public class AuthenticationLogin : Login
 {
