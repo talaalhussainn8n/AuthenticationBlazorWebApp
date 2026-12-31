@@ -1,5 +1,5 @@
 ﻿using AuthenticationDatabase.Models;
-using AuthenticationUI.Models;
+using AuthenticationUI.Models.Request;
 
 namespace AuthenticationUI.Tools;
 
