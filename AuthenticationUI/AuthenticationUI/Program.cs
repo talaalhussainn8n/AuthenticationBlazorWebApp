@@ -1,11 +1,25 @@
-using AuthenticationUI.Client.Pages;
+using AuthenticationDatabase;
+using AuthenticationUI;
 using AuthenticationUI.Components;
+using AuthenticationUI.Tools;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
+builder.Services.AddSingleton<PasswordHasherTool>();
+
+// Add DbContext to the container.
+builder.Services.AddDbContext<AuthenticationDb>(options =>
+{
+    var connectionString = builder.Configuration.GetValue<string>(LocalConfigNames.DbConnection);
+    options.UseNpgsql(connectionString);
+});
+
+// Add Controllers to the container.
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -24,6 +38,8 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 app.UseHttpsRedirection();
 
 app.UseAntiforgery();
+app.UseRouting();
+app.MapControllers();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
